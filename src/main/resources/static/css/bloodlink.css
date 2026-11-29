@@ -175,8 +175,11 @@ h1, .h1 {
 
 
 /* pages de formulaire  */
-body > .container.page-etroite > * {
-    max-width: 760px;
+body > .container.page-etroite {
+    display: grid;
+    grid-template-columns: minmax(0, 760px);
+    justify-content: center;
+    align-content: start;
 }
 .champ-court {
     max-width: 90px;
@@ -857,4 +860,11 @@ body > .container.page-etroite > * {
     font-size: 3.5rem;
     font-weight: 600;
     color: var(--bl-rouge);
+}
+
+/* page de connexion : le formulaire est centre aussi en hauteur dans le panneau blanc */
+body > .container:has(> .connexion-form) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }

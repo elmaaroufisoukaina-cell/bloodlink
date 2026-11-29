@@ -861,3 +861,10 @@ body > .container.page-etroite {
     font-weight: 600;
     color: var(--bl-rouge);
 }
+
+/* page de connexion : le formulaire est centre aussi en hauteur dans le panneau blanc */
+body > .container:has(> .connexion-form) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}

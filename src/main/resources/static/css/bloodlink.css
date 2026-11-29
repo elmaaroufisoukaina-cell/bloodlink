@@ -175,8 +175,11 @@ h1, .h1 {
 
 
 /* pages de formulaire  */
-body > .container.page-etroite > * {
-    max-width: 760px;
+body > .container.page-etroite {
+    display: grid;
+    grid-template-columns: minmax(0, 760px);
+    justify-content: center;
+    align-content: start;
 }
 .champ-court {
     max-width: 90px;

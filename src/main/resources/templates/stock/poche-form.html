@@ -4,8 +4,12 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="container my-4" style="max-width: 680px;">
-    <h2 class="mb-3" th:text="${edition} ? 'Modifier la poche' : 'Ajouter une poche'">Poche</h2>
+<div class="container page-etroite">
+    <div class="entete-page">
+        <div>
+            <h1 th:text="${edition} ? 'Modifier la poche' : 'Ajouter une poche'">Poche</h1>
+        </div>
+    </div>
 
     <form th:action="${edition} ? @{/stock/poches/{id}(id=${pocheId})} : @{/stock/poches}"
           th:object="${form}" method="post">
@@ -17,7 +21,7 @@
         <div class="row g-3">
             <div class="col-md-6">
                 <label class="form-label">Numéro de série</label>
-                <input type="text" th:field="*{numeroSerie}" class="form-control">
+                <input type="text" th:field="*{numeroSerie}" class="form-control font-monospace">
             </div>
             <div class="col-md-6">
                 <label class="form-label">Produit</label>
@@ -53,8 +57,10 @@
             <input type="hidden" th:if="${edition}" th:field="*{donId}">
         </div>
 
-        <button type="submit" class="btn btn-danger mt-4">Enregistrer</button>
-        <a class="btn btn-link mt-4" th:href="@{/stock}">Annuler</a>
+        <div class="d-flex align-items-center gap-3 mt-4">
+            <button type="submit" class="btn btn-danger">Enregistrer</button>
+            <a th:href="@{/stock}">Annuler</a>
+        </div>
     </form>
 </div>
 </body>

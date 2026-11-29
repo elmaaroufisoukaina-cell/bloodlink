@@ -4,8 +4,12 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="container mt-4" style="max-width: 700px;">
-    <h2 class="mb-3">Inscription donneur</h2>
+<div class="container page-etroite">
+    <div class="entete-page">
+        <div>
+            <h1>Inscription donneur</h1>
+        </div>
+    </div>
 
     <form th:action="@{/inscription}" th:object="${form}" method="post">
 
@@ -28,7 +32,7 @@
                 <input type="text" th:field="*{nom}" class="form-control">
             </div>
             <div class="col-md-6 mb-3">
-                <label class="form-label">Prenom</label>
+                <label class="form-label">Prénom</label>
                 <input type="text" th:field="*{prenom}" class="form-control">
             </div>
             <div class="col-md-6 mb-3">
@@ -59,7 +63,7 @@
                 </select>
             </div>
             <div class="col-md-6 mb-3">
-                <label class="form-label">Telephone</label>
+                <label class="form-label">Téléphone</label>
                 <input type="text" th:field="*{telephone}" class="form-control">
             </div>
             <div class="col-md-6 mb-3">
@@ -68,8 +72,10 @@
             </div>
         </div>
 
-        <button type="submit" class="btn btn-danger">Creer mon compte</button>
-        <a class="btn btn-link" th:href="@{/login}">J'ai deja un compte</a>
+        <div class="d-flex align-items-center gap-3 mt-2">
+            <button type="submit" class="btn btn-danger">Créer mon compte</button>
+            <a th:href="@{/login}">J'ai déjà un compte</a>
+        </div>
     </form>
 </div>
 </body>

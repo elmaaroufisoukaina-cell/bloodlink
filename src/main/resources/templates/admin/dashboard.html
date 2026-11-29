@@ -4,70 +4,66 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="container mt-4">
-    <h2 class="mb-3">Tableau de bord du reseau</h2>
-    <form method="post" th:action="@{/admin/expirer}" class="mb-3">
-        <button class="btn btn-outline-danger">Perimer les poches expirees maintenant</button>
-    </form>
+<div class="container">
+    <div class="entete-page">
+        <div>
+            <h1>Tableau de bord du réseau</h1>
+        </div>
+        <form method="post" th:action="@{/admin/expirer}">
+            <button class="btn btn-outline-danger">Périmer les poches expirées maintenant</button>
+        </form>
+    </div>
     <div th:replace="~{fragments/layout :: messages}"></div>
 
     <!-- chiffres -->
     <div class="row mb-4">
-        <div class="col-md-3 mb-3">
+        <div class="col-6 col-md-3 mb-3">
             <div class="card card-stat">
                 <div class="card-body">
                     <h6 class="text-muted">Expirent cette semaine</h6>
-                    <p class="h3" th:text="${d.expirantCetteSemaine}"></p>
+                    <p class="stat-valeur" th:text="${d.expirantCetteSemaine}"></p>
                 </div>
             </div>
         </div>
-        <div class="col-md-3 mb-3">
+        <div class="col-6 col-md-3 mb-3">
             <div class="card card-stat">
                 <div class="card-body">
                     <h6 class="text-muted">Poches servies</h6>
-                    <p class="h3" th:text="${d.totalServies}"></p>
+                    <p class="stat-valeur" th:text="${d.totalServies}"></p>
                 </div>
             </div>
         </div>
-        <div class="col-md-3 mb-3">
+        <div class="col-6 col-md-3 mb-3">
             <div class="card card-stat">
                 <div class="card-body">
-                    <h6 class="text-muted">Poches perimees</h6>
-                    <p class="h3" th:text="${d.totalPerimees}"></p>
+                    <h6 class="text-muted">Poches périmées</h6>
+                    <p class="stat-valeur" th:text="${d.totalPerimees}"></p>
                 </div>
             </div>
         </div>
-        <div class="col-md-3 mb-3">
+        <div class="col-6 col-md-3 mb-3">
             <div class="card card-stat">
                 <div class="card-body">
                     <h6 class="text-muted">Taux de gaspillage</h6>
-                    <p class="h3" th:text="${d.tauxGaspillage} + ' %'"></p>
+                    <p class="stat-valeur" th:text="${d.tauxGaspillage} + ' %'"></p>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- jauges de tout le reseau -->
-    <h5>Stock disponible du reseau</h5>
-    <div class="row mb-4">
-        <div class="col-md-3 mb-3" th:each="g : ${d.jauges}">
-            <div class="card">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between">
-                        <span class="jauge-label" th:text="${g.code}"></span>
-                        <span th:text="${g.quantite} + ' / ' + ${g.seuil}"></span>
-                    </div>
-                    <div class="progress">
-                        <div class="progress-bar" th:classappend="${g.enAlerte} ? 'bg-danger' : 'bg-success'"
-                             th:style="'width:' + ${g.pourcentage} + '%'"></div>
-                    </div>
-                </div>
-            </div>
+    <!-- stock de tout le reseau : une goutte par groupe -->
+    <h5 class="titre-section">Stock disponible du réseau</h5>
+    <div class="stock-groupes">
+        <div class="stock-groupe" th:each="g : ${d.jauges}">
+            <span class="goutte goutte-lg" th:classappend="${g.enAlerte} ? 'goutte-alerte' : 'goutte-neutre'">
+                <span th:text="${g.code}">O-</span></span>
+            <span class="stock-nombre" th:text="${g.quantite} + ' / ' + ${g.seuil}">3 / 10</span>
+            <span class="stock-alerte" th:if="${g.enAlerte}">Sous le seuil</span>
         </div>
     </div>
 
     <!-- dons par mois -->
-    <h5>Dons realises par mois</h5>
+    <h5 class="titre-section">Dons réalisés par mois</h5>
     <div class="row">
         <div class="col-md-8 mb-3">
             <canvas id="graphDons" height="120"></canvas>
@@ -82,7 +78,7 @@
                 </thead>
                 <tbody>
                 <tr th:each="mois, st : ${d.moisLabels}">
-                    <td th:text="${mois}"></td>
+                    <td class="col-principale" th:text="${mois}"></td>
                     <td th:text="${d.moisValeurs[st.index]}"></td>
                 </tr>
                 </tbody>
@@ -98,7 +94,7 @@
     if (window.Chart) {
         new Chart(document.getElementById('graphDons'), {
             type: 'bar',
-            data: { labels: labels, datasets: [{ label: 'Dons realises', data: valeurs, backgroundColor: '#dc3545' }] },
+            data: { labels: labels, datasets: [{ label: 'Dons réalisés', data: valeurs, backgroundColor: '#B3202C' }] },
             options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } }
         });
     }

@@ -4,23 +4,23 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="container mt-4">
-    <h2 class="mb-3">Rendez-vous de mon hopital</h2>
-    <div th:replace="~{fragments/layout :: messages}"></div>
-
-    <!-- filtre par statut -->
-    <form class="row g-2 mb-3" method="get" th:action="@{/medecin/rendez-vous}">
-        <div class="col-auto">
+<div class="container">
+    <div class="entete-page">
+        <div>
+            <h1>Rendez-vous de mon hôpital</h1>
+        </div>
+        <!-- filtre par statut -->
+        <form class="d-flex gap-2" method="get" th:action="@{/medecin/rendez-vous}">
             <select name="statut" class="form-select">
                 <option value="">Tous</option>
                 <option th:each="s : ${statuts}" th:value="${s}" th:text="${s}" th:selected="${s == statut}"></option>
             </select>
-        </div>
-        <div class="col-auto">
             <button class="btn btn-outline-danger">Filtrer</button>
-        </div>
-    </form>
-    <table class="table table-striped">
+        </form>
+    </div>
+    <div th:replace="~{fragments/layout :: messages}"></div>
+
+    <table class="table align-middle">
         <thead>
         <tr>
             <th>Date</th>
@@ -33,12 +33,15 @@
         </thead>
         <tbody>
         <tr th:each="r : ${page.content}">
-            <td th:text="${#temporals.format(r.dateHeure, 'dd/MM/yyyy HH:mm')}"></td>
+            <td class="col-principale" th:text="${#temporals.format(r.dateHeure, 'dd/MM/yyyy HH:mm')}"></td>
             <td th:text="${r.donneur.prenom} + ' ' + ${r.donneur.nom}"></td>
-            <td th:text="${r.donneur.cin}"></td>
-            <td th:text="${r.donneur.groupeSanguin.code}"></td>
-            <td th:text="${r.statut}"></td>
+            <td class="col-discrete" th:text="${r.donneur.cin}"></td>
+            <td><span class="goutte goutte-petite"><span th:text="${r.donneur.groupeSanguin.code}"></span></span></td>
             <td>
+                <span class="badge statut" th:text="${r.statut}"
+                      th:classappend="'statut-' + ${#strings.toLowerCase(r.statut.name())}"></span>
+            </td>
+            <td class="text-end">
                 <a class="btn btn-sm btn-danger" th:if="${r.statut.name() == 'PLANIFIE'}"
                    th:href="@{/medecin/don/nouveau(cin=${r.donneur.cin})}">Enregistrer le don</a>
             </td>

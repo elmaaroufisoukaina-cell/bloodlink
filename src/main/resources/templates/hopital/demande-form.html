@@ -4,8 +4,12 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="container mt-4" style="max-width: 900px;">
-    <h2 class="mb-3">Nouvelle demande de sang</h2>
+<div class="container page-etroite">
+    <div class="entete-page">
+        <div>
+            <h1>Nouvelle demande de sang</h1>
+        </div>
+    </div>
 
     <form th:action="@{/hopital/demandes}" th:object="${form}" method="post">
 
@@ -13,9 +17,9 @@
             <div th:each="e : ${#fields.errors('*')}" th:text="${e}"></div>
         </div>
 
-        <div class="row mb-4">
+        <div class="row g-3 mb-5">
             <div class="col-md-6">
-                <label class="form-label">Hopital fournisseur</label>
+                <label class="form-label">Hôpital fournisseur</label>
                 <select th:field="*{fournisseurId}" class="form-select">
                     <option value="">--</option>
                     <option th:each="h : ${hopitaux}" th:value="${h.id}" th:text="${h.nom} + ' (' + ${h.ville} + ')'"></option>
@@ -27,10 +31,10 @@
             </div>
         </div>
 
-        <h5>Lignes de la demande</h5>
-        <p class="text-muted">Les lignes sans quantite sont ignorees.</p>
+        <h5 class="titre-section mb-1">Lignes de la demande</h5>
+        <p class="text-muted small mb-3">Les lignes sans quantité sont ignorées.</p>
 
-        <div class="row mb-2" th:each="l, st : *{lignes}">
+        <div class="row g-2 mb-2" th:each="l, st : *{lignes}">
             <div class="col-md-3">
                 <select th:field="*{lignes[__${st.index}__].groupeId}" class="form-select">
                     <option value="">Groupe</option>
@@ -44,7 +48,7 @@
                 </select>
             </div>
             <div class="col-md-3">
-                <input type="number" min="0" th:field="*{lignes[__${st.index}__].quantite}" class="form-control" placeholder="Quantite">
+                <input type="number" min="0" th:field="*{lignes[__${st.index}__].quantite}" class="form-control" placeholder="Quantité">
             </div>
             <div class="col-md-3">
                 <select th:field="*{lignes[__${st.index}__].urgence}" class="form-select">
@@ -53,8 +57,10 @@
             </div>
         </div>
 
-        <button type="submit" class="btn btn-danger mt-3">Envoyer</button>
-        <a class="btn btn-link mt-3" th:href="@{/hopital/stock}">Retour</a>
+        <div class="d-flex align-items-center gap-3 mt-4">
+            <button type="submit" class="btn btn-danger">Envoyer</button>
+            <a th:href="@{/hopital/stock}">Retour</a>
+        </div>
     </form>
 </div>
 </body>

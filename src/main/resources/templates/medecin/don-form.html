@@ -4,10 +4,14 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="container my-4" style="max-width: 720px;">
-    <h2 class="mb-3">Enregistrer un don</h2>
-    <p class="text-muted">Saisissez le CIN du donneur et remplissez le questionnaire d'éligibilité.
-        Le système décide si le don est réalisé ou refusé.</p>
+<div class="container page-etroite">
+    <div class="entete-page">
+        <div>
+            <h1>Enregistrer un don</h1>
+            <p>Saisissez le CIN du donneur et remplissez le questionnaire d'éligibilité.
+                Le système décide si le don est réalisé ou refusé.</p>
+        </div>
+    </div>
 
     <form th:action="@{/medecin/don}" th:object="${donForm}" method="post">
 
@@ -45,12 +49,12 @@
                 <input type="number" th:field="*{tensionSystolique}" class="form-control">
             </div>
 
-            <div class="col-12">
-                <div class="form-check">
+            <div class="col-12 mt-4">
+                <div class="form-check mb-2">
                     <input type="checkbox" th:field="*{voyageRecent}" class="form-check-input">
                     <label class="form-check-label" for="voyageRecent">Voyage récent en zone à risque</label>
                 </div>
-                <div class="form-check">
+                <div class="form-check mb-2">
                     <input type="checkbox" th:field="*{tatouageRecent}" class="form-check-input">
                     <label class="form-check-label" for="tatouageRecent">Tatouage récent</label>
                 </div>

@@ -1,38 +1,46 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Hopitaux')}"></head>
+<head th:replace="~{fragments/layout :: head('Hôpitaux')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="container mt-4">
-    <h2 class="mb-3">Hopitaux du reseau</h2>
-    <a class="btn btn-danger mb-3" th:href="@{/admin/hopitaux/nouveau}">Nouvel hopital</a>
+<div class="container">
+    <div class="entete-page">
+        <div>
+            <h1>Hôpitaux du réseau</h1>
+        </div>
+        <a class="btn btn-danger" th:href="@{/admin/hopitaux/nouveau}">Nouvel hôpital</a>
+    </div>
     <div th:replace="~{fragments/layout :: messages}"></div>
 
-    <table class="table table-striped">
+    <table class="table align-middle">
         <thead>
         <tr>
             <th>Nom</th>
             <th>Ville</th>
             <th>Horaires</th>
-            <th>Creneau</th>
-            <th>Capacite</th>
+            <th>Créneau</th>
+            <th>Capacité</th>
             <th>Statut</th>
             <th></th>
         </tr>
         </thead>
         <tbody>
         <tr th:each="h : ${page.content}">
-            <td th:text="${h.nom}"></td>
+            <td class="col-principale" th:text="${h.nom}"></td>
             <td th:text="${h.ville}"></td>
             <td th:text="${#temporals.format(h.heureOuverture, 'HH:mm')} + ' - ' + ${#temporals.format(h.heureFermeture, 'HH:mm')}"></td>
             <td th:text="${h.dureeCreneauMin} + ' min'"></td>
             <td th:text="${h.capaciteParCreneau}"></td>
-            <td th:text="${h.valide} ? 'Valide' : 'En attente'"></td>
             <td>
-                <a class="btn btn-sm btn-outline-primary" th:href="@{/admin/hopitaux/{id}/modifier(id=${h.id})}">Modifier</a>
+                <span th:text="${h.valide} ? 'Validé' : 'En attente'"
+                      th:class="${h.valide} ? 'etat-oui' : 'etat-non'"></span>
+            </td>
+            <td class="text-end text-nowrap">
+                <a class="btn btn-sm btn-outline-secondary" th:href="@{/admin/hopitaux/{id}/modifier(id=${h.id})}">Modifier</a>
                 <form class="d-inline" method="post" th:action="@{/admin/hopitaux/{id}/valider(id=${h.id})}">
-                    <button class="btn btn-sm btn-outline-success" th:text="${h.valide} ? 'Invalider' : 'Valider'"></button>
+                    <button class="btn btn-sm" th:text="${h.valide} ? 'Invalider' : 'Valider'"
+                            th:classappend="${h.valide} ? 'btn-outline-danger' : 'btn-outline-success'"></button>
                 </form>
             </td>
         </tr>

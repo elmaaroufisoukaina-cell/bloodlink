@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Stock des autres hopitaux')}"></head>
+<head th:replace="~{fragments/layout :: head('Stock des autres hôpitaux')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="container mt-4">
-    <h2>Stock des autres hopitaux</h2>
-    <p class="text-muted">Lecture seule. Les groupes compatibles sont inclus.</p>
+<div class="container">
+    <div class="entete-page">
+        <div>
+            <h1>Stock des autres hôpitaux</h1>
+            <p>Lecture seule. Les groupes compatibles sont inclus.</p>
+        </div>
+    </div>
     <div th:replace="~{fragments/layout :: messages}"></div>
 
-    <form class="row g-2 mb-3" method="get" th:action="@{/hopital/stock}">
+    <form class="row g-2 filtres" method="get" th:action="@{/hopital/stock}">
         <div class="col-auto">
             <select name="groupeId" class="form-select">
                 <option value="0">Tous les groupes</option>
@@ -31,10 +35,10 @@
         </div>
     </form>
 
-    <table class="table table-striped">
+    <table class="table align-middle">
         <thead>
         <tr>
-            <th>Hopital</th>
+            <th>Hôpital</th>
             <th>Ville</th>
             <th>Groupe</th>
             <th>Produit</th>
@@ -44,12 +48,12 @@
         </thead>
         <tbody>
         <tr th:each="r : ${resultats}">
-            <td th:text="${r.hopital.nom}"></td>
+            <td class="col-principale" th:text="${r.hopital.nom}"></td>
             <td th:text="${r.hopital.ville}"></td>
-            <td th:text="${r.groupe}"></td>
-            <td th:text="${r.type}"></td>
-            <td th:text="${r.quantite}"></td>
-            <td>
+            <td><span class="goutte goutte-petite"><span th:text="${r.groupe}"></span></span></td>
+            <td th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(r.type, '_', ' ')))}"></td>
+            <td class="fw-semibold" th:text="${r.quantite}"></td>
+            <td class="text-end">
                 <a class="btn btn-sm btn-outline-danger"
                    th:href="@{/hopital/demandes/nouvelle(fournisseurId=${r.hopital.id}, groupeId=${groupeId}, type=${r.type})}">
                     Demander</a>
@@ -57,7 +61,7 @@
         </tr>
         </tbody>
     </table>
-    <p class="text-muted" th:if="${#lists.isEmpty(resultats)}">Aucun resultat.</p>
+    <p class="text-muted" th:if="${#lists.isEmpty(resultats)}">Aucun résultat.</p>
 </div>
 </body>
 </html>

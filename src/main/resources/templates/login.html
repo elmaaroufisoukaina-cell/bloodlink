@@ -4,28 +4,117 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="container mt-5" style="max-width: 420px;">
-    <h2 class="mb-4 text-center">Connexion</h2>
+<div class="container">
+    <!-- formulaire centre, animation en petit dessous -->
+    <div class="connexion-form mx-auto">
+        <h1 class="mb-1 text-center">Connexion</h1>
+        <p class="text-muted mb-4 text-center">Accédez à votre espace BloodLink.</p>
 
-    <div class="alert alert-danger" th:if="${param.error}">Email ou mot de passe incorrect.</div>
-    <div class="alert alert-success" th:if="${param.logout}">Vous etes deconnecte.</div>
-    <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
+        <div class="alert alert-danger" th:if="${param.error}">Email ou mot de passe incorrect.</div>
+        <div class="alert alert-success" th:if="${param.logout}">Vous êtes déconnecté.</div>
+        <div class="alert alert-success" th:if="${message}" th:text="${message}"></div>
 
-    <!-- spring security attend les noms username et password -->
-    <form th:action="@{/login}" method="post">
-        <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" name="username" class="form-control" required>
+        <!-- spring security attend les noms username et password -->
+        <form th:action="@{/login}" method="post">
+            <div class="mb-3">
+                <label class="form-label" for="email">Email</label>
+                <input type="email" id="email" name="username" class="form-control" placeholder="nom@hopital.ma" required>
+            </div>
+            <div class="mb-4">
+                <label class="form-label" for="motdepasse">Mot de passe</label>
+                <input type="password" id="motdepasse" name="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-danger w-100">Se connecter</button>
+        </form>
+
+        <p class="text-muted text-center mt-4 mb-0">Pas encore de compte ?
+            <a th:href="@{/inscription}">Créer un compte donneur</a></p>
+
+        <!-- ===== animation : le parcours du sang ===== -->
+        <div class="mt-5 mx-auto w-75">
+            <svg class="parcours" viewBox="0 90 640 120" role="img"
+                 aria-label="Parcours d'une goutte de sang : don, poche, analyse, transfert vers un autre hôpital, patient soigné">
+
+                <path class="piste" d="M64 140 Q128 115 192 140 T320 140 T448 140 T576 140"/>
+                <path class="trace" pathLength="100" d="M64 140 Q128 115 192 140 T320 140 T448 140 T576 140"/>
+
+                <!-- 1. Don -->
+                <g class="etape etape-1">
+                    <circle class="pastille" cx="64" cy="140" r="26"/>
+                    <g transform="translate(64 144) scale(0.6)">
+                        <g class="icone">
+                            <path d="M-28 0 H12 A7 7 0 0 1 12 14 H-28"/>
+                            <path d="M-14 -2 V16"/>
+                            <path d="M2 -2 L10 -16 C14 -24 20 -24 24 -30"/>
+                        </g>
+                    </g>
+                    <text x="64" y="195">Don</text>
+                </g>
+
+                <!-- 2. Poche -->
+                <g class="etape etape-2">
+                    <circle class="pastille" cx="192" cy="140" r="26"/>
+                    <g transform="translate(192 145) scale(0.6)">
+                        <g class="icone">
+                            <rect x="-14" y="-22" width="28" height="38" rx="7"/>
+                            <path d="M0 -22 V-32"/>
+                            <rect class="niveau" x="-10" y="-2" width="20" height="14" rx="3"/>
+                        </g>
+                    </g>
+                    <text x="192" y="195">Poche</text>
+                </g>
+
+                <!-- 3. Analyse -->
+                <g class="etape etape-3">
+                    <circle class="pastille" cx="320" cy="140" r="26"/>
+                    <g transform="translate(320 144) scale(0.6)">
+                        <g class="icone">
+                            <path d="M-14 -28 V8 A6 6 0 0 0 -2 8 V-28"/>
+                            <path d="M-17 -28 H1"/>
+                            <rect class="niveau" x="-12" y="-4" width="8" height="16" rx="4"/>
+                            <path d="M4 -20 V10 A6 6 0 0 0 16 10 V-20"/>
+                            <path d="M1 -20 H19"/>
+                            <rect class="niveau" x="6" y="0" width="8" height="14" rx="4"/>
+                        </g>
+                    </g>
+                    <text x="320" y="195">Analyse</text>
+                </g>
+
+                <!-- 4. Transfert -->
+                <g class="etape etape-4">
+                    <circle class="pastille" cx="448" cy="140" r="26"/>
+                    <g transform="translate(448 142) scale(0.55)">
+                        <g class="icone">
+                            <rect x="-32" y="-18" width="20" height="30"/>
+                            <path d="M-22 -10 V-2 M-26 -6 H-18"/>
+                            <rect x="12" y="-18" width="20" height="30"/>
+                            <path d="M22 -10 V-2 M18 -6 H26"/>
+                            <path class="fleche" d="M-6 -3 H6 M2 -7 L6 -3 L2 1"/>
+                            <path d="M-38 12 H38"/>
+                        </g>
+                    </g>
+                    <text x="448" y="195">Transfert</text>
+                </g>
+
+                <!-- 5. Patient -->
+                <g class="etape etape-5">
+                    <circle class="pastille" cx="576" cy="140" r="26"/>
+                    <g transform="translate(576 140) scale(0.6)">
+                        <g class="icone">
+                            <circle cx="0" cy="-22" r="8"/>
+                            <path d="M-18 8 C-18 -8 18 -8 18 8"/>
+                            <path class="ecg" pathLength="100" d="M-30 22 H-12 L-8 14 L-3 30 L2 10 L6 22 H30"/>
+                        </g>
+                    </g>
+                    <text x="576" y="195">Patient</text>
+                </g>
+
+                <!-- la goutte qui avance -->
+                <path class="goutte-mobile" d="M0 -11 C4 -5 7 -2 7 3 A7 7 0 0 1 -7 3 C-7 -2 -4 -5 0 -11 Z"/>
+            </svg>
+            <p class="parcours-phrase text-center mt-1 mb-0">Du don au patient, chaque poche est suivie.</p>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Mot de passe</label>
-            <input type="password" name="password" class="form-control" required>
-        </div>
-        <button type="submit" class="btn btn-danger w-100">Se connecter</button>
-    </form>
-
-    <p class="mt-3 text-center">Pas encore de compte ? <a th:href="@{/inscription}">Inscription donneur</a>
-    </p>
+    </div>
 </div>
 </body>
 </html>

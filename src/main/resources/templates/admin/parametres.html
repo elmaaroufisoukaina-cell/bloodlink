@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Parametres')}"></head>
+<head th:replace="~{fragments/layout :: head('Paramètres')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="container mt-4">
-    <h2 class="mb-3">Parametres</h2>
+<div class="container">
+    <div class="entete-page">
+        <div>
+            <h1>Paramètres</h1>
+        </div>
+    </div>
     <div th:replace="~{fragments/layout :: messages}"></div>
 
-    <div class="row">
-        <div class="col-md-5 mb-4">
-            <h5>Seuils d'alerte par groupe</h5>
-            <table class="table table-sm">
+    <div class="row g-5">
+        <div class="col-md-5">
+            <h5 class="titre-section">Seuils d'alerte par groupe</h5>
+            <table class="table table-sm align-middle">
                 <thead>
                 <tr>
                     <th>Groupe</th>
@@ -20,12 +24,12 @@
                 </thead>
                 <tbody>
                 <tr th:each="g : ${groupes}">
-                    <td th:text="${g.code}"></td>
+                    <td><span class="goutte goutte-petite"><span th:text="${g.code}"></span></span></td>
                     <td>
-                        <form class="d-flex" method="post" th:action="@{/admin/groupes/{id}/seuil(id=${g.id})}">
+                        <form class="d-flex gap-1" method="post" th:action="@{/admin/groupes/{id}/seuil(id=${g.id})}">
                             <input type="number" min="0" name="seuil" th:value="${g.seuilAlerte}"
-                                   class="form-control form-control-sm" style="max-width: 90px;">
-                            <button class="btn btn-sm btn-outline-primary ms-1">OK</button>
+                                   class="form-control form-control-sm champ-court">
+                            <button class="btn btn-sm btn-outline-secondary">OK</button>
                         </form>
                     </td>
                 </tr>
@@ -33,25 +37,25 @@
             </table>
         </div>
 
-        <div class="col-md-7 mb-4">
-            <h5>Delais et limites</h5>
-            <table class="table table-sm">
+        <div class="col-md-7">
+            <h5 class="titre-section">Délais et limites</h5>
+            <table class="table table-sm align-middle">
                 <thead>
                 <tr>
-                    <th>Cle</th>
+                    <th>Clé</th>
                     <th>Description</th>
                     <th>Valeur</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr th:each="p : ${parametres}">
-                    <td th:text="${p.cle}"></td>
-                    <td th:text="${p.description}"></td>
+                    <td class="col-principale font-monospace small" th:text="${p.cle}"></td>
+                    <td class="col-discrete" th:text="${p.description}"></td>
                     <td>
-                        <form class="d-flex" method="post" th:action="@{/admin/parametres/{id}(id=${p.id})}">
+                        <form class="d-flex gap-1" method="post" th:action="@{/admin/parametres/{id}(id=${p.id})}">
                             <input type="number" min="1" name="valeur" th:value="${p.valeur}"
-                                   class="form-control form-control-sm" style="max-width: 90px;">
-                            <button class="btn btn-sm btn-outline-primary ms-1">OK</button>
+                                   class="form-control form-control-sm champ-court">
+                            <button class="btn btn-sm btn-outline-secondary">OK</button>
                         </form>
                     </td>
                 </tr>

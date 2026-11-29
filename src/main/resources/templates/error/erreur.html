@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="fr" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Operation impossible')}"></head>
+<head th:replace="~{fragments/layout :: head('Opération impossible')}"></head>
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
-<div class="container mt-5 text-center">
-    <h1 class="text-danger">Operation impossible</h1>
-    <p th:text="${message}">message</p>
-    <a class="btn btn-danger" th:href="@{/accueil}">Retour a l'accueil</a>
+<div class="container page-erreur">
+    <h1 class="mb-3">Opération impossible</h1>
+    <p class="text-muted" th:text="${message}">message</p>
+    <a class="btn btn-danger mt-2" th:href="@{/accueil}">Retour à l'accueil</a>
 </div>
 </body>
 </html>

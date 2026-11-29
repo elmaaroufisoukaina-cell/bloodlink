@@ -4,102 +4,131 @@
 <body>
 <nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="container mt-4">
-    <h2 class="mb-3">Bonjour <span th:text="${donneur.prenom}"></span></h2>
+<div class="container">
+    <div class="entete-page">
+        <div>
+            <h1>Bonjour <span th:text="${donneur.prenom}"></span></h1>
+        </div>
+    </div>
     <div th:replace="~{fragments/layout :: messages}"></div>
 
-    <div class="row mb-4">
-        <div class="col-md-4 mb-3">
-            <div class="card card-stat">
-                <div class="card-body">
-                    <h6 class="text-muted">Mon groupe sanguin</h6>
-                    <p class="h3" th:text="${donneur.groupeSanguin.code}"></p>
+    <div class="row g-5">
+
+        <!-- contenu principal -->
+        <div class="col-lg-8 order-2 order-lg-1">
+
+            <!-- utilisation des dons  -->
+            <div class="alert alert-info" th:if="${!#lists.isEmpty(utilisations)}">
+                <strong>Merci !</strong>
+                <div th:each="u : ${utilisations}">
+                    Votre don du <span th:text="${#temporals.format(u.dateDon, 'dd/MM/yyyy')}"></span>
+                    (<span th:text="${#strings.capitalize(#strings.toLowerCase(#strings.replace(u.typeProduit, '_', ' ')))}"></span>, poche <span th:text="${u.numeroSerie}"></span>)
+                    a été utilisé à l'hôpital <strong th:text="${u.hopital}"></strong>.
                 </div>
             </div>
+
+            <h5 class="titre-section">Mes rendez-vous</h5>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Hôpital</th>
+                    <th>Statut</th>
+                    <th></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${rendezVous}">
+                    <td class="col-principale" th:text="${#temporals.format(r.dateHeure, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${r.hopital.nom}"></td>
+                    <td>
+                        <span class="badge statut" th:text="${r.statut}"
+                              th:classappend="'statut-' + ${#strings.toLowerCase(r.statut.name())}"></span>
+                    </td>
+                    <td class="text-end">
+                        <form method="post" th:if="${r.statut.name() == 'PLANIFIE' and r.dateHeure.isAfter(maintenant)}"
+                              th:action="@{/donneur/rendez-vous/{id}/annuler(id=${r.id})}">
+                            <button class="btn btn-sm btn-outline-danger">Annuler</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="text-muted" th:if="${#lists.isEmpty(rendezVous)}">Aucun rendez-vous.</p>
+
+            <h5 class="titre-section mt-5">Historique de mes dons</h5>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Hôpital</th>
+                    <th>Type</th>
+                    <th>Volume</th>
+                    <th>Statut</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="d : ${dons}">
+                    <td class="col-principale" th:text="${#temporals.format(d.dateDon, 'dd/MM/yyyy')}"></td>
+                    <td th:text="${d.hopital.nom}"></td>
+                    <td class="col-discrete" th:text="${d.typeDon}"></td>
+                    <td th:text="${d.volumeMl} + ' ml'"></td>
+                    <td>
+                        <span class="badge statut" th:text="${d.statut}"
+                              th:classappend="'statut-' + ${#strings.toLowerCase(d.statut.name())}"></span>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+            <p class="text-muted" th:if="${#lists.isEmpty(dons)}">Aucun don pour le moment.</p>
         </div>
-        <div class="col-md-4 mb-3">
-            <div class="card card-stat">
-                <div class="card-body">
-                    <h6 class="text-muted">Prochaine date de don</h6>
-                    <p class="h4" th:if="${donneur.dateProchainDon != null}"
-                       th:text="${#temporals.format(donneur.dateProchainDon, 'dd/MM/yyyy')}"></p>
-                    <p class="h4" th:if="${donneur.dateProchainDon == null}">Des maintenant</p>
+
+        <!-- planchette : mon groupe, mon prochain don, mon eligibilite -->
+        <div class="col-lg-4 order-1 order-lg-2">
+            <div class="planchette">
+                <div class="planchette-entete">
+                    <span>Éligibilité</span>
+                    <span class="planchette-badge" th:text="${eligible} ? 'Éligible' : 'Non éligible'">Éligible</span>
                 </div>
-            </div>
-        </div>
-        <div class="col-md-4 mb-3">
-            <div class="card card-stat">
-                <div class="card-body">
-                    <h6 class="text-muted">Eligibilite aujourd'hui</h6>
-                    <span class="badge bg-success" th:if="${eligible}">Eligible</span>
-                    <div th:if="${!eligible}">
-                        <span class="badge bg-danger">Non eligible</span>
-                        <p class="small mt-1" th:text="${motif}"></p>
+
+                <div class="planchette-sujet">
+                    <span class="goutte goutte-lg"><span th:text="${donneur.groupeSanguin.code}">O-</span></span>
+                    <div>
+                        <h3 th:text="${donneur.prenom} + ' ' + ${donneur.nom}">Nom</h3>
+                        <span class="sous-titre">Mon groupe sanguin</span>
                     </div>
-                    <a class="btn btn-danger btn-sm mt-2" th:href="@{/donneur/hopitaux}">Prendre rendez-vous</a>
                 </div>
+
+                <div class="planchette-cases">
+                    <div class="planchette-case">
+                        <span>Prochain don</span>
+                        <strong th:if="${donneur.dateProchainDon != null}"
+                                th:text="${#temporals.format(donneur.dateProchainDon, 'dd/MM/yyyy')}"></strong>
+                        <strong th:if="${donneur.dateProchainDon == null}">Dès maintenant</strong>
+                    </div>
+                    <div class="planchette-case">
+                        <span>Mes dons</span>
+                        <strong th:text="${#lists.size(dons)}">0</strong>
+                    </div>
+                </div>
+
+                <!-- le motif, seulement si le donneur ne peut pas donner -->
+                <div class="planchette-avert" th:if="${!eligible}">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/>
+                    </svg>
+                    <span th:text="${motif}"></span>
+                </div>
+
+                <a class="planchette-btn" th:href="@{/donneur/hopitaux}">
+                    Prendre rendez-vous
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </a>
             </div>
         </div>
     </div>
-
-    <!-- utilisation des dons (BF7) -->
-    <div class="alert alert-info" th:if="${!#lists.isEmpty(utilisations)}">
-        <strong>Merci !</strong>
-        <div th:each="u : ${utilisations}">
-            Votre don du <span th:text="${#temporals.format(u.dateDon, 'dd/MM/yyyy')}"></span>
-            (<span th:text="${u.typeProduit}"></span>, poche <span th:text="${u.numeroSerie}"></span>)
-            a ete utilise a l'hopital <strong th:text="${u.hopital}"></strong>.
-        </div>
-    </div>
-
-    <h4>Mes rendez-vous</h4>
-    <table class="table table-striped">
-        <thead>
-        <tr>
-            <th>Date</th>
-            <th>Hopital</th>
-            <th>Statut</th>
-            <th></th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="r : ${rendezVous}">
-            <td th:text="${#temporals.format(r.dateHeure, 'dd/MM/yyyy HH:mm')}"></td>
-            <td th:text="${r.hopital.nom}"></td>
-            <td th:text="${r.statut}"></td>
-            <td>
-                <form method="post" th:if="${r.statut.name() == 'PLANIFIE' and r.dateHeure.isAfter(maintenant)}"
-                      th:action="@{/donneur/rendez-vous/{id}/annuler(id=${r.id})}">
-                    <button class="btn btn-sm btn-outline-danger">Annuler</button>
-                </form>
-            </td>
-        </tr>
-        </tbody>
-    </table>
-    <p class="text-muted" th:if="${#lists.isEmpty(rendezVous)}">Aucun rendez-vous.</p>
-
-    <h4 class="mt-4">Historique de mes dons</h4>
-    <table class="table table-striped">
-        <thead>
-        <tr>
-            <th>Date</th>
-            <th>Hopital</th>
-            <th>Type</th>
-            <th>Volume</th>
-            <th>Statut</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr th:each="d : ${dons}">
-            <td th:text="${#temporals.format(d.dateDon, 'dd/MM/yyyy')}"></td>
-            <td th:text="${d.hopital.nom}"></td>
-            <td th:text="${d.typeDon}"></td>
-            <td th:text="${d.volumeMl} + ' ml'"></td>
-            <td th:text="${d.statut}"></td>
-        </tr>
-        </tbody>
-    </table>
-    <p class="text-muted" th:if="${#lists.isEmpty(dons)}">Aucun don pour le moment.</p>
 </div>
 </body>
 </html>

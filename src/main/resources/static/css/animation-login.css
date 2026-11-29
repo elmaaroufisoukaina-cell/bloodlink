@@ -1,0 +1,241 @@
+.parcours {
+    --duree: 6s;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+
+/* tous les traits : fins et arrondis */
+.parcours path,
+.parcours rect,
+.parcours circle {
+    fill: none;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.parcours text {
+    font-size: 22px;
+    font-weight: 500;
+    text-anchor: middle;
+    fill: currentColor;
+}
+
+
+.parcours .piste {
+    stroke: var(--bl-ligne-forte, #C9CDD2);
+}
+
+
+/* ===== etapes : gris puis rouge ===== */
+.parcours .etape {
+    color: #8A9099;
+}
+
+.parcours .etape path,
+.parcours .etape rect,
+.parcours .etape circle {
+    stroke: currentColor;
+}
+
+.parcours .etape .point {
+    fill: currentColor;
+}
+
+/* la pastille ronde posee sur la courbe */
+.parcours .pastille {
+    fill: #FFFFFF;
+    stroke: currentColor;
+}
+
+.etape-1 { animation: etape-1 var(--duree) infinite; }
+.etape-2 { animation: etape-2 var(--duree) infinite; }
+.etape-3 { animation: etape-3 var(--duree) infinite; }
+.etape-4 { animation: etape-4 var(--duree) infinite; }
+.etape-5 { animation: etape-5 var(--duree) infinite; }
+
+@keyframes etape-1 {
+    0%        { color: #8A9099; }
+    2%, 92%   { color: var(--bl-rouge, #B3202C); }
+    97%, 100% { color: #8A9099; }
+}
+
+@keyframes etape-2 {
+    0%, 16%   { color: #8A9099; }
+    18%, 92%  { color: var(--bl-rouge, #B3202C); }
+    97%, 100% { color: #8A9099; }
+}
+
+@keyframes etape-3 {
+    0%, 34%   { color: #8A9099; }
+    36%, 92%  { color: var(--bl-rouge, #B3202C); }
+    97%, 100% { color: #8A9099; }
+}
+
+@keyframes etape-4 {
+    0%, 52%   { color: #8A9099; }
+    54%, 92%  { color: var(--bl-rouge, #B3202C); }
+    97%, 100% { color: #8A9099; }
+}
+
+@keyframes etape-5 {
+    0%, 70%   { color: #8A9099; }
+    72%, 92%  { color: var(--bl-rouge, #B3202C); }
+    97%, 100% { color: #8A9099; }
+}
+
+
+/* ===== l'icone grossit un peu quand la goutte arrive ===== */
+
+.parcours .icone {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rebond var(--duree) ease-out infinite;
+}
+
+.etape-2 .icone { animation-delay: calc(var(--duree) * 0.18); }
+.etape-3 .icone { animation-delay: calc(var(--duree) * 0.36); }
+.etape-4 .icone { animation-delay: calc(var(--duree) * 0.54); }
+
+@keyframes rebond {
+    0%   { transform: scale(1); }
+    3%   { transform: scale(1.15); }
+    7%   { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+
+/* le patient : deux battements, comme un coeur */
+.etape-5 .icone {
+    animation-name: battement;
+    animation-delay: calc(var(--duree) * 0.72);
+}
+
+@keyframes battement {
+    0%   { transform: scale(1); }
+    3%   { transform: scale(1.12); }
+    6%   { transform: scale(1); }
+    9%   { transform: scale(1.12); }
+    12%  { transform: scale(1); }
+    100% { transform: scale(1); }
+}
+
+
+/* ===== la poche et les tubes se remplissent ===== */
+.parcours .etape .niveau {
+    fill: currentColor;
+    stroke: none;
+    opacity: 0.35;
+    transform-box: fill-box;
+    transform-origin: bottom;
+}
+
+.etape-2 .niveau { animation: remplir-poche var(--duree) ease-in-out infinite; }
+.etape-3 .niveau { animation: remplir-tubes var(--duree) ease-in-out infinite; }
+
+@keyframes remplir-poche {
+    0%, 18%   { transform: scaleY(0); }
+    28%, 92%  { transform: scaleY(1); }
+    97%, 100% { transform: scaleY(0); }
+}
+
+@keyframes remplir-tubes {
+    0%, 36%   { transform: scaleY(0); }
+    46%, 92%  { transform: scaleY(1); }
+    97%, 100% { transform: scaleY(0); }
+}
+
+
+/* ===== la fleche du transfert va et vient doucement ===== */
+.parcours .fleche {
+    animation: glisse 2s ease-in-out infinite;
+}
+
+@keyframes glisse {
+    0%, 100% { transform: translateX(-4px); }
+    50%      { transform: translateX(4px); }
+}
+
+
+/* ===== trace rouge derriere la goutte ===== */
+.parcours .trace {
+    stroke: var(--bl-rouge, #B3202C);
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: trace var(--duree) linear infinite;
+}
+
+@keyframes trace {
+    0%        { stroke-dashoffset: 100; opacity: 1; }
+    72%       { stroke-dashoffset: 0; }
+    92%       { opacity: 1; }
+    97%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+
+/* ===== la goutte qui avance ===== */
+.parcours .goutte-mobile {
+    fill: var(--bl-rouge, #B3202C);
+    stroke: none;
+    offset-path: path("M64 140 Q128 115 192 140 T320 140 T448 140 T576 140");
+    offset-rotate: 0deg; /* la goutte reste droite */
+    animation:
+            goutte-avance var(--duree) linear infinite,
+            respire 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes goutte-avance {
+    0%        { offset-distance: 0%; opacity: 0; }
+    3%        { opacity: 1; }
+    72%       { offset-distance: 100%; }
+    86%       { opacity: 1; }
+    92%, 100% { offset-distance: 100%; opacity: 0; }
+}
+
+@keyframes respire {
+    from { transform: scale(1); }
+    to   { transform: scale(1.18); }
+}
+
+
+@supports not (offset-path: path("M0 0")) {
+    .parcours .goutte-mobile {
+        display: none;
+    }
+}
+
+/* ===== ligne d'ECG du patient ===== */
+.parcours .ecg {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: ecg var(--duree) linear infinite;
+}
+
+@keyframes ecg {
+    0%, 72%   { stroke-dashoffset: 100; opacity: 1; }
+    82%, 92%  { stroke-dashoffset: 0; opacity: 1; }
+    97%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .parcours * {
+        animation: none !important;
+    }
+
+    .parcours .etape {
+        color: var(--bl-rouge, #B3202C);
+    }
+
+    .parcours .trace,
+    .parcours .ecg {
+        stroke-dashoffset: 0;
+    }
+
+    .parcours .goutte-mobile {
+        display: none;
+    }
+}
+/* ===== phrase sous l'animation ===== */
+.parcours-phrase {
+    font-size: 0.65rem;
+    color: var(--bl-gris, #8A9099);
+}
